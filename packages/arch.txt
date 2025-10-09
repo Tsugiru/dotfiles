@@ -1,0 +1,18 @@
+# Core
+base-devel
+stow
+git
+curl
+wget
+
+# Shell
+fish
+
+# Terminal + editor + tmux + extras
+kitty
+neovim
+tmux
+ripgrep
+fd
+bat
+fortune-mod
