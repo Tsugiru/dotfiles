@@ -16,3 +16,4 @@ ripgrep
 fd
 bat
 fortune-mod
+openssh
