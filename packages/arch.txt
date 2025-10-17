@@ -17,3 +17,4 @@ fd
 bat
 fortune-mod
 openssh
+glow
