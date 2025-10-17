@@ -18,3 +18,7 @@ bat
 fortune-mod
 openssh
 glow
+ttf-firacode-nerd
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
