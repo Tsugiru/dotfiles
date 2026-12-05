@@ -1,0 +1,31 @@
+# Core & build tools (gawk needed for ble.sh)
+gcc
+gcc-c++
+make
+gawk
+stow
+git
+curl
+wget
+openssh-clients
+unzip
+xz
+fontconfig
+
+# Terminal + editor + tmux + CLI extras
+kitty
+neovim
+tmux
+fzf
+ripgrep
+fd-find
+bat
+fortune-mod
+glow
+
+# Fonts & clipboard
+google-noto-sans-fonts
+google-noto-emoji-color-fonts
+google-noto-sans-cjk-fonts
+xclip
+wl-clipboard

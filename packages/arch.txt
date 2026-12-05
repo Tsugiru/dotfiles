@@ -1,24 +1,28 @@
-# Core
+# Core & build tools (gawk needed for ble.sh)
 base-devel
+gawk
 stow
 git
 curl
 wget
+openssh
+unzip
 
-# Shell
-fish
-
-# Terminal + editor + tmux + extras
+# Terminal + editor + tmux + CLI extras
 kitty
 neovim
 tmux
+fzf
 ripgrep
 fd
 bat
 fortune-mod
-openssh
 glow
+
+# Fonts & clipboard
 ttf-firacode-nerd
 noto-fonts
 noto-fonts-emoji
 noto-fonts-cjk
+xclip
+wl-clipboard

@@ -1,0 +1,7 @@
+# ~/.blerc: configuration for ble.sh (Bash Line Editor)
+
+# Enable fzf completion and keybindings (Ctrl-R, Ctrl-T, Alt-C) when fzf is installed
+if command -v fzf >/dev/null 2>&1; then
+  ble-import -d integration/fzf-completion
+  ble-import -d integration/fzf-key-bindings
+fi

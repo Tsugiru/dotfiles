@@ -9,19 +9,18 @@ return {
     treesitter.setup({
       -- Add languages to be installed here that you want installed for treesitter
       ensure_installed = {
+        'bash',
         'c',
         'cpp',
         'go',
         'lua',
         'python',
-        'fish',
         'javascript',
         'typescript',
-        "vimdoc",
-        "luadoc",
-        "vim",
-        "lua",
-        "markdown"
+        'vimdoc',
+        'luadoc',
+        'vim',
+        'markdown',
       },
 
       autopairs = {

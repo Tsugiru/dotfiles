@@ -1,0 +1,34 @@
+# ~/.config/bash/bashrc: portable interactive Bash settings (sourced from ~/.bashrc)
+
+# Only run in interactive shells
+[[ $- != *i* ]] && return
+
+# Ensure ~/.local/bin and /usr/games (Debian/Ubuntu fortune) are on PATH
+path_prepend() {
+  [[ -d "$1" && ":$PATH:" != *":$1:"* ]] && PATH="$1:$PATH"
+}
+path_append() {
+  [[ -d "$1" && ":$PATH:" != *":$1:"* ]] && PATH="$PATH:$1"
+}
+path_prepend "$HOME/.local/bin"
+path_append "/usr/games"
+unset -f path_prepend path_append
+export PATH
+
+# Core environment
+export EDITOR="nvim"
+export VISUAL="nvim"
+export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git'"
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# Greeting & ble.sh (only when attached to a real terminal TTY)
+if [[ -t 0 && -t 1 ]]; then
+  if command -v fortune >/dev/null 2>&1; then
+    fortune
+  fi
+
+  if [[ -z "${BLE_VERSION-}" && -f "$HOME/.local/share/blesh/ble.sh" ]]; then
+    # shellcheck disable=SC1091
+    source -- "$HOME/.local/share/blesh/ble.sh"
+  fi
+fi
