@@ -10,12 +10,25 @@ require("config.options")
 require("config.keymaps")
 require("config.autocmds")
 
+-- Force Git's classic 'files' ref backend when cloning plugins inside Neovim.
+-- Git 2.51+ can default to 'reftable', which writes "ref: refs/heads/.invalid"
+-- into .git/HEAD and breaks lazy.nvim's lockfile parser ("commit is nil").
+if not vim.g.dotfiles_git_refformat_set then
+  vim.g.dotfiles_git_refformat_set = true
+  local n = tonumber(vim.env.GIT_CONFIG_COUNT or "0") or 0
+  vim.env.GIT_CONFIG_COUNT = tostring(n + 1)
+  vim.env["GIT_CONFIG_KEY_" .. n] = "init.defaultRefFormat"
+  vim.env["GIT_CONFIG_VALUE_" .. n] = "files"
+end
+
 -- Bootstrap folke/lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 local uv = vim.uv or vim.loop
 if not uv.fs_stat(lazypath) then
   local out = vim.fn.system({
     "git",
+    "-c",
+    "init.defaultRefFormat=files",
     "clone",
     "--filter=blob:none",
     "--branch=stable",
