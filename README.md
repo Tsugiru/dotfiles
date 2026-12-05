@@ -54,7 +54,7 @@ stow/
       kitty.conf
       themes/**
   nvim/
-    .config/nvim/**              # Neovim config (Packer + Mason + Treesitter)
+    .config/nvim/**              # Neovim config (lazy.nvim + Mason + Treesitter)
   tmux/
     .tmux.conf                   # Tmux config + auto-TPM bootstrap
 ```

@@ -11,6 +11,7 @@ unzip
 # Terminal + editor + tmux + CLI extras
 kitty
 neovim
+tree-sitter-cli
 tmux
 fzf
 ripgrep

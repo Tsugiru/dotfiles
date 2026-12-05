@@ -31,7 +31,7 @@ is_stowed "$HOME/.blerc"                   && ok ".blerc linked"              ||
   && ok "~/.bashrc sources ~/.config/bash/bashrc" || warn "~/.bashrc does not source ~/.config/bash/bashrc"
 [[ -f "$HOME/.local/share/blesh/ble.sh" ]] && ok "ble.sh installed"           || warn "ble.sh missing (~/.local/share/blesh/ble.sh)"
 is_stowed "$HOME/.config/kitty/kitty.conf" && ok "kitty.conf linked"          || warn "~/.config/kitty/kitty.conf not linked"
-is_stowed "$HOME/.config/nvim/init.vim"    && ok "nvim config linked"         || warn "~/.config/nvim/init.vim not linked"
+is_stowed "$HOME/.config/nvim/init.lua"    && ok "nvim config linked"         || warn "~/.config/nvim/init.lua not linked"
 is_stowed "$HOME/.tmux.conf"               && ok ".tmux.conf linked"          || warn "~/.tmux.conf not linked"
 is_stowed "$HOME/.local/bin/yank"          && ok "yank linked"                || warn "~/.local/bin/yank not linked"
 
